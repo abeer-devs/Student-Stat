@@ -6,16 +6,23 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useReducer } from "react";
 import { Button } from "@/components/ui/Button";
 import { CrtPanel } from "@/components/ui/CrtPanel";
+import { ProgressionStrip } from "@/components/landing/ProgressionStrip";
+import {
+  GameStatBar,
+} from "@/components/game/GameStatBar";
 import { QuestMap } from "@/components/landing/QuestMap";
 import { duration, easeMechanical, swapTransition } from "@/lib/motion";
 import {
   answerChoices,
+  crystalsFromXp,
+  heatCellClass,
   heatWeek,
   initialQuestState,
   QUEST_TARGET_XP,
   reduceQuest,
   xpProgress,
 } from "@/lib/quest";
+import { formatInt } from "@/lib/format";
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -77,8 +84,8 @@ export function Hero() {
           aria-live="polite"
         >
           <CrtPanel
-            title="TUTOR.SYS"
-            meta="ILLUSTRATIVE // LIVE"
+            title="Tutor"
+            meta="Live demo"
             live={quest.phase !== "correct"}
           >
           <div className="grid grid-cols-2 border-b border-line sm:grid-cols-4">
@@ -214,8 +221,8 @@ export function Hero() {
             <AnimatePresence>
               {quest.phase === "correct" ? (
                 <motion.div
-                  initial={reduce ? false : { opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={reduce ? false : { opacity: 0, y: 10, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={reduce ? undefined : { opacity: 0 }}
                   transition={{
                     duration: duration.reveal,
@@ -224,17 +231,22 @@ export function Hero() {
                   className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border border-signal bg-signal/10 px-3 py-3"
                 >
                   <span className="data-label text-signal">NODE UNLOCKED</span>
-                  <span className="font-mono text-sm text-ink">
+                  <motion.span
+                    initial={reduce ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="font-mono text-sm text-signal"
+                  >
                     +{Math.max(quest.xp - initialQuestState.xp, 0)} XP
-                  </span>
+                  </motion.span>
                   {quest.combo > 1 ? (
-                    <span className="data-label text-state">
+                    <span className="border border-state px-2 py-0.5 data-label text-state">
                       {quest.combo}x COMBO
                     </span>
                   ) : null}
                   <span className="data-label text-state">
                     {quest.hintDepth === 0 ? "CLEAN CLEAR" : "HINTED CLEAR"}
                   </span>
+                  <span className="data-label text-muted">MISSION STEP +1</span>
                 </motion.div>
               ) : null}
             </AnimatePresence>
@@ -260,46 +272,39 @@ export function Hero() {
 
           <div className="border-b border-line px-4 py-3">
             <div className="flex items-center justify-between gap-3">
-              <p className="data-label text-muted">14-DAY HEAT</p>
-              <p className="data-label text-state">ILLUSTRATIVE</p>
+              <p className="data-label text-muted">14-day heat</p>
+              <p className="text-[11px] font-medium tracking-[0.04em] text-alert">
+                Illustrative
+              </p>
             </div>
             <div className="mt-3 flex gap-1" aria-hidden>
               {heatWeek.map((level, index) => (
                 <span
                   key={index}
-                  className={[
-                    "h-4 flex-1 border border-line",
-                    level === 2
-                      ? "bg-state"
-                      : level === 1
-                        ? "bg-signal/55"
-                        : "bg-void",
-                  ].join(" ")}
+                  className={["h-4 flex-1 border", heatCellClass(level)].join(
+                    " ",
+                  )}
                 />
               ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-[1fr_auto] items-center gap-4 px-4 py-4">
-            <div>
-              <div className="flex justify-between data-label text-muted">
-                <span>LEVEL 12</span>
-                <span>
-                  {quest.xp.toLocaleString()} / {QUEST_TARGET_XP.toLocaleString()} XP
-                </span>
-              </div>
-              <div className="pixel-meter mt-2">
-                <motion.div
-                  initial={false}
-                  animate={{ scaleX: progress }}
-                  transition={{ duration: duration.focal, ease: easeMechanical }}
-                />
-              </div>
-            </div>
-            <span className="border border-line px-2 py-1 data-label text-state">
-              {quest.phase === "correct" ? "+XP EARNED" : "PLAYABLE"}
-            </span>
+          <div className="border-t border-line px-3 py-3">
+            <GameStatBar
+              streak={quest.streak}
+              xp={quest.xp}
+              crystals={crystalsFromXp(quest.xp)}
+              illustrative
+            />
           </div>
+
+          <ProgressionStrip
+            unlockIndex={quest.unlockedThrough}
+            streak={quest.streak}
+            highlight={quest.phase === "correct"}
+            xpLabel={`${formatInt(quest.xp)} / ${formatInt(QUEST_TARGET_XP)} XP`}
+            progress={progress}
+          />
           </CrtPanel>
         </motion.div>
       </div>

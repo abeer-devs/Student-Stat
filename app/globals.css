@@ -10,6 +10,9 @@
   --color-signal: var(--signal);
   --color-state: var(--state);
   --color-alert: var(--alert);
+  --color-synth: var(--synth);
+  --color-synth-hi: var(--synth-hi);
+  --color-phosphor-lit: var(--phosphor-lit);
   --color-crush: var(--crush);
 
   --color-bg: var(--void);
@@ -17,66 +20,79 @@
   --color-surface-2: var(--panel-raised);
   --color-border: var(--line);
   --color-text: var(--ink);
-  --color-teal: var(--signal);
-  --color-teal-dim: var(--signal);
-  --color-gold: var(--state);
+  --color-teal: var(--phosphor-lit);
+  --color-teal-dim: var(--phosphor-lit);
+  --color-gold: var(--state); /* legacy alias — maps to periwinkle XP, not amber */
   --color-magenta: var(--alert);
 
   --font-display: var(--font-space-grotesk);
   --font-sans: var(--font-geist);
   --font-mono: var(--font-ibm-plex-mono);
-  --radius-sm: 2px;
-  --radius-md: 2px;
-  --radius-pill: 2px;
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-pill: 4px;
 }
 
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
-  --void: #070605;
-  --panel: #0e0c09;
-  --panel-raised: #16130e;
-  --line: #4a4233;
-  --ink: #e8e2d0;
-  --muted: #9a927f;
-  --signal: #c8dc6a;
-  --state: #e8a030;
-  --alert: #c96f54;
-  --crush: #070605;
-  --raster: rgb(232 226 208 / 0.11);
-  --raster-fine: rgb(200 220 106 / 0.07);
-  --phosphor: rgb(200 220 106 / 0.14);
-  --bezel: #3f372c;
-  --bezel-hi: rgb(232 226 208 / 0.28);
-  --bezel-lo: rgb(0 0 0 / 0.75);
-  --image-scrim: rgb(7 6 5 / 0.58);
-  --hero-scrim: rgb(7 6 5 / 0.68);
-  --vignette: rgb(7 6 5 / 0.72);
-  --screen-tint: rgb(200 220 106 / 0.035);
+  /* Synthwave CRT: violet void, hot purple + cyan dual neon */
+  --void: #04030c;
+  --panel: #0b0916;
+  --panel-raised: #16122a;
+  --line: #6a5c8a;
+  --ink: #f3ecfb;
+  --muted: #b0a0c8;
+  --signal: #c4a8f2;
+  /* Secondaries from the live HUD: lime / periwinkle XP / magenta / cyan — no amber */
+  --phosphor-lit: #5dff7a;
+  --state: #9b8cff;
+  --alert: #ff3d9a;
+  --synth: #d4bcf8;
+  --synth-hi: #2ef0ff;
+  --crush: #04030c;
+  --raster: rgb(243 236 251 / 0.08);
+  --raster-fine: rgb(196 168 242 / 0.08);
+  --phosphor: rgb(196 168 242 / 0.16);
+  --nebula: rgb(196 168 242 / 0.12);
+  --nebula-2: rgb(46 240 255 / 0.08);
+  --bezel: #352a4c;
+  --bezel-hi: rgb(243 236 251 / 0.38);
+  --bezel-lo: rgb(0 0 0 / 0.82);
+  --image-scrim: rgb(4 3 12 / 0.62);
+  --hero-scrim: rgb(4 3 12 / 0.72);
+  --vignette: rgb(4 3 12 / 0.55);
+  --screen-tint: rgb(196 168 242 / 0.06);
 }
 
 [data-theme="light"] {
   color-scheme: light;
-  --void: #e8e2d0;
-  --panel: #f5f0e2;
-  --panel-raised: #ddd5c0;
-  --line: #b8ad92;
-  --ink: #1a1710;
-  --muted: #6a6354;
-  --signal: #5f7020;
-  --state: #a86a14;
-  --alert: #b4533a;
-  --crush: #12100c;
-  --raster: rgb(26 23 16 / 0.1);
-  --raster-fine: rgb(95 112 32 / 0.075);
-  --phosphor: rgb(95 112 32 / 0.1);
-  --bezel: #c4b89e;
-  --bezel-hi: rgb(255 255 255 / 0.75);
-  --bezel-lo: rgb(26 23 16 / 0.18);
-  --image-scrim: rgb(232 226 208 / 0.38);
-  --hero-scrim: rgb(232 226 208 / 0.62);
-  --vignette: rgb(26 23 16 / 0.18);
-  --screen-tint: rgb(95 112 32 / 0.04);
+  --void: #e8e0f6;
+  --panel: #f4eefc;
+  --panel-raised: #d8ccee;
+  --line: #9e8ac0;
+  --ink: #140e22;
+  --muted: #5e5080;
+  --signal: #6342a8;
+  /* Same cool HUD hues, deepened for AA on light fills */
+  --phosphor-lit: #1a8a3a;
+  --state: #4f3fba;
+  --alert: #c01868;
+  --synth: #7350b8;
+  --synth-hi: #0a7a8c;
+  --crush: #0e0a18;
+  --raster: rgb(20 14 34 / 0.06);
+  --raster-fine: rgb(99 66 168 / 0.06);
+  --phosphor: rgb(99 66 168 / 0.1);
+  --nebula: rgb(99 66 168 / 0.08);
+  --nebula-2: rgb(31 138 156 / 0.06);
+  --bezel: #b09acc;
+  --bezel-hi: rgb(255 255 255 / 0.85);
+  --bezel-lo: rgb(20 14 34 / 0.22);
+  --image-scrim: rgb(232 224 246 / 0.42);
+  --hero-scrim: rgb(232 224 246 / 0.66);
+  --vignette: rgb(20 14 34 / 0.12);
+  --screen-tint: rgb(99 66 168 / 0.05);
 }
 
 :root {
@@ -132,7 +148,7 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* CRT glass: scanlines + vignette + phosphor noise (fixed, non-interactive) */
+  /* CRT glass: quieter instrument default — play chrome amps locally */
   body::before {
     content: "";
     position: fixed;
@@ -140,7 +156,7 @@
     z-index: var(--z-crt);
     pointer-events: none;
     background:
-      radial-gradient(ellipse at center, transparent 32%, var(--vignette) 100%),
+      radial-gradient(ellipse at center, transparent 42%, var(--vignette) 100%),
       repeating-linear-gradient(
         to bottom,
         transparent 0,
@@ -150,7 +166,7 @@
       ),
       url("data:image/svg+xml,%3Csvg viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
     background-size: auto, auto, 140px 140px;
-    opacity: 1;
+    opacity: 0.42;
     mix-blend-mode: soft-light;
   }
 
@@ -161,12 +177,12 @@
     z-index: calc(var(--z-crt) + 1);
     pointer-events: none;
     background: var(--screen-tint);
-    opacity: 1;
+    opacity: 0.55;
   }
 
   @media (prefers-reduced-motion: reduce) {
     body::before {
-      opacity: 0.4;
+      opacity: 0.22;
       mix-blend-mode: normal;
     }
   }
@@ -217,7 +233,9 @@
 
   .retro-raster {
     background-image:
-      radial-gradient(ellipse at 50% 0%, var(--phosphor), transparent 50%),
+      radial-gradient(ellipse at 50% 0%, var(--phosphor), transparent 52%),
+      radial-gradient(ellipse at 85% 15%, var(--nebula), transparent 42%),
+      radial-gradient(ellipse at 10% 80%, var(--nebula-2), transparent 40%),
       repeating-linear-gradient(
         to bottom,
         transparent 0,
@@ -225,6 +243,124 @@
         var(--raster) 2px,
         var(--raster) 3px
       );
+  }
+
+  .nebula-wash {
+    background-image:
+      radial-gradient(ellipse at 78% 0%, var(--nebula), transparent 55%),
+      radial-gradient(ellipse at 12% 100%, var(--nebula-2), transparent 50%),
+      radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--signal) 8%, transparent), transparent 60%);
+  }
+
+  .neon-edge {
+    border-color: color-mix(in srgb, var(--signal) 72%, var(--line));
+    background-color: color-mix(in srgb, var(--signal) 12%, var(--panel));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--synth-hi) 22%, transparent);
+  }
+
+  /* Thin top scan on game panels — transform/opacity only */
+  .hud-scan {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hud-scan::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 3px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--signal) 95%, transparent),
+      color-mix(in srgb, var(--synth-hi) 80%, transparent),
+      color-mix(in srgb, var(--signal) 60%, transparent),
+      transparent
+    );
+    opacity: 1;
+    animation: hud-scan-sweep 3.2s var(--ease-mechanical) infinite;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  @keyframes hud-scan-sweep {
+    0% {
+      transform: translateY(0);
+      opacity: 0.35;
+    }
+    35% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(14rem);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hud-scan::after {
+      animation: none;
+      opacity: 0.7;
+      transform: none;
+    }
+  }
+
+  .live-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--signal);
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--signal) 55%, transparent),
+      1px 1px 0 color-mix(in srgb, var(--synth-hi) 55%, transparent),
+      -1px 0 0 color-mix(in srgb, var(--signal) 35%, transparent);
+    animation: live-pulse 1.2s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .live-dot {
+      animation: none;
+      opacity: 0.85;
+    }
+  }
+
+  @keyframes auth-shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-3px);
+    }
+    75% {
+      transform: translateX(3px);
+    }
+  }
+
+  .auth-shake {
+    animation: auth-shake 0.35s ease-in-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .auth-shake {
+      animation: none;
+    }
+  }
+
+  .planet-spin {
+    transition: transform 400ms var(--ease-mechanical);
+  }
+
+  .group:hover .planet-spin {
+    transform: rotate(12deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .group:hover .planet-spin {
+      transform: none;
+    }
   }
 
   /* Thick plastic CRT bezel around a recessed screen */
@@ -286,13 +422,14 @@
 
   .crt-bracket {
     position: absolute;
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
     pointer-events: none;
     z-index: 5;
     border-color: var(--signal);
     border-style: solid;
-    opacity: 0.85;
+    opacity: 1;
+    box-shadow: 1px 1px 0 color-mix(in srgb, var(--synth-hi) 45%, transparent);
   }
 
   .crt-bracket-tl {
@@ -363,7 +500,9 @@
     margin-left: auto;
     margin-right: 0.4rem;
     background: var(--signal);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--crush) 40%, transparent);
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--crush) 40%, transparent),
+      1px 1px 0 color-mix(in srgb, var(--synth-hi) 50%, transparent);
   }
 
   .terminal-bar {
@@ -488,10 +627,10 @@
     height: 100%;
     background: repeating-linear-gradient(
       to right,
-      var(--signal) 0,
-      var(--signal) 3px,
-      color-mix(in srgb, var(--signal) 45%, transparent) 3px,
-      color-mix(in srgb, var(--signal) 45%, transparent) 5px
+      var(--phosphor-lit) 0,
+      var(--phosphor-lit) 3px,
+      color-mix(in srgb, var(--phosphor-lit) 45%, transparent) 3px,
+      color-mix(in srgb, var(--phosphor-lit) 45%, transparent) 5px
     );
     transform-origin: left center;
   }
@@ -533,6 +672,107 @@
     text-transform: uppercase;
   }
 
+  /* Matte HUD: L-corners in line ink; signal only when .is-live */
+  .matte-frame {
+    position: relative;
+  }
+
+  .matte-frame::before,
+  .matte-frame::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+    border-color: var(--line);
+  }
+
+  .matte-frame::before {
+    top: 0;
+    left: 0;
+    border-top: 2px solid;
+    border-left: 2px solid;
+  }
+
+  .matte-frame::after {
+    bottom: 0;
+    right: 0;
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+  }
+
+  .matte-frame.is-live::before,
+  .matte-frame.is-live::after {
+    border-color: var(--signal);
+    box-shadow:
+      1px 1px 0 color-mix(in srgb, var(--synth-hi) 55%, transparent),
+      -1px 0 0 color-mix(in srgb, var(--signal) 30%, transparent);
+  }
+
+  .matte-frame.is-live {
+    border-color: color-mix(in srgb, var(--signal) 58%, var(--line));
+    background-color: color-mix(in srgb, var(--signal) 10%, var(--panel));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--synth-hi) 18%, transparent);
+  }
+
+  .vert-gauge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    width: 2rem;
+  }
+
+  .vert-gauge-track {
+    position: relative;
+    width: 6px;
+    flex: 1;
+    min-height: 7rem;
+    border: 1px solid var(--line);
+    background: var(--void);
+  }
+
+  .vert-gauge-fill {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    background: var(--signal);
+    transform-origin: bottom center;
+  }
+
+  .vert-gauge-fill.is-state {
+    background: var(--state);
+  }
+
+  .vert-gauge-fill.is-alert {
+    background: var(--alert);
+  }
+
+  .matte-meter {
+    height: 6px;
+    border: 1px solid var(--line);
+    background: var(--void);
+  }
+
+  .matte-meter > span {
+    display: block;
+    height: 100%;
+    background: var(--phosphor-lit);
+    transform-origin: left center;
+  }
+
+  .matte-meter.is-signal > span {
+    background: var(--signal);
+  }
+
+  .matte-meter.is-state > span {
+    background: var(--state);
+  }
+
+  .matte-meter.is-alert > span {
+    background: var(--alert);
+  }
+
   .section-shell {
     width: min(100% - 2rem, 1400px);
     margin-inline: auto;
@@ -542,5 +782,94 @@
     .section-shell {
       width: min(100% - 4rem, 1400px);
     }
+  }
+
+  /* Dual-audience chrome: soft operate vs play instrument */
+  [data-chrome="soft"] .hud-scan::after {
+    display: none;
+  }
+
+  [data-chrome="soft"] .nebula-wash {
+    background-image: none;
+  }
+
+  [data-chrome="soft"] .neon-edge {
+    border-color: var(--line);
+    background-color: var(--panel);
+    box-shadow: none;
+  }
+
+  [data-chrome="soft"] .live-dot {
+    width: 6px;
+    height: 6px;
+    animation: none;
+    box-shadow: none;
+    opacity: 0.85;
+  }
+
+  [data-chrome="soft"] .matte-frame.is-live {
+    border-color: var(--line);
+    background-color: var(--panel);
+    box-shadow: none;
+  }
+
+  [data-chrome="soft"] .matte-frame.is-live::before,
+  [data-chrome="soft"] .matte-frame.is-live::after {
+    border-color: var(--line);
+    box-shadow: none;
+  }
+
+  [data-chrome="soft"] .crt-bracket {
+    opacity: 0.35;
+    box-shadow: none;
+  }
+
+  [data-chrome="soft"] .crt-lip {
+    opacity: 0.55;
+  }
+
+  /* Nested play escapes soft (landing CRT / student islands) */
+  [data-chrome="soft"] [data-chrome="play"] .hud-scan::after {
+    display: block;
+  }
+
+  [data-chrome="soft"] [data-chrome="play"] .nebula-wash {
+    background-image:
+      radial-gradient(ellipse at 78% 0%, var(--nebula), transparent 55%),
+      radial-gradient(ellipse at 12% 100%, var(--nebula-2), transparent 50%);
+  }
+
+  [data-chrome="soft"] [data-chrome="play"] .matte-frame.is-live {
+    border-color: color-mix(in srgb, var(--signal) 45%, var(--line));
+    background-color: color-mix(in srgb, var(--signal) 8%, var(--panel));
+  }
+
+  [data-chrome="soft"] [data-chrome="play"] .matte-frame.is-live::before,
+  [data-chrome="soft"] [data-chrome="play"] .matte-frame.is-live::after {
+    border-color: var(--signal);
+  }
+
+  [data-chrome="soft"] [data-chrome="play"] .crt-bracket {
+    opacity: 0.9;
+  }
+
+  [data-chrome="soft"] [data-chrome="play"] .live-dot {
+    width: 8px;
+    height: 8px;
+    animation: live-pulse 1.2s ease-in-out infinite;
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--signal) 45%, transparent),
+      1px 1px 0 color-mix(in srgb, var(--synth-hi) 40%, transparent);
+  }
+
+  [data-chrome="play"] .nebula-wash {
+    background-image:
+      radial-gradient(ellipse at 78% 0%, var(--nebula), transparent 55%),
+      radial-gradient(ellipse at 12% 100%, var(--nebula-2), transparent 50%),
+      radial-gradient(
+        ellipse at 50% 40%,
+        color-mix(in srgb, var(--signal) 6%, transparent),
+        transparent 60%
+      );
   }
 }

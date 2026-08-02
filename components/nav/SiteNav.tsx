@@ -51,10 +51,10 @@ export function SiteNav() {
             Student Stat
           </span>
           <span
-            className="hidden border border-line px-1.5 py-0.5 data-label text-signal sm:inline"
+            className="hidden border border-line px-1.5 py-0.5 text-[11px] font-medium tracking-[0.06em] text-signal sm:inline"
             aria-hidden
           >
-            SYS // READY
+            Ready
           </span>
         </Link>
 

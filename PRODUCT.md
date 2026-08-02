@@ -25,11 +25,15 @@ Students use short study sessions and revision loops. Teachers inspect class mas
 ## Capabilities and Constraints
 
 - Socratic AI tutor with progressive hints and multiple explanation styles
-- XP, streaks, badges, and skill-tree progression tied to learning state
+- XP, streaks, badges, titles, seasons, and skill-tree progression tied to learning state
+- Illustrative leaderboards, game center, and subject galaxies on marketing + student OS
 - Student, teacher, and parent views
 - Marketing site currently uses Next.js 15, React 19, TypeScript, Tailwind CSS 4, Motion, and Phosphor Icons
-- Authentication, payments, live AI services, and product dashboards are not implemented in this phase
-- Demonstration data on the marketing site is illustrative and must not be presented as measured customer evidence
+- Supabase Auth + Postgres for profiles and student game state (missions, badges, progress)
+- Local loadout store for equipped title and guild until profile columns expand
+- Role app shells under `/app`; teacher soft campaign (class climb) without personal game HUD
+- Payments and live AI services are not implemented in this phase
+- Demonstration data on marketing and unlinked parent views is illustrative and must not be presented as measured customer evidence
 
 ## Brand Commitments
 

@@ -115,6 +115,11 @@ export function xpProgress(xp: number) {
   return Math.min(xp / QUEST_TARGET_XP, 1);
 }
 
+/** Crystals derived from XP — shared server/client helper. */
+export function crystalsFromXp(xp: number) {
+  return Math.floor(xp / 7);
+}
+
 export function reduceQuest(
   state: QuestState,
   action:
@@ -251,3 +256,28 @@ export const dailyMission = {
 
 /** Illustrative 14-day activity cells: 0 idle, 1 practice, 2 mastery. */
 export const heatWeek = [1, 2, 1, 0, 2, 1, 2, 1, 0, 1, 2, 2, 1, 2] as const;
+
+/** Arcade heat ramp: void → electric cyan → hot magenta. */
+export function heatCellClass(level: number): string {
+  if (level >= 2) return "border-alert bg-alert";
+  if (level === 1) return "border-synth-hi bg-synth-hi";
+  return "border-line bg-void";
+}
+
+/** Next skill-node label after the current unlock frontier. */
+export function nextUnlockLabel(unlockedThrough: number) {
+  const next = questNodes[unlockedThrough + 1];
+  return next?.label ?? "Path clear";
+}
+
+/** Badges earned when unlock index / chapter index reaches their gate. */
+export function badgesEarnedAt(unlockIndex: number) {
+  return achievements.filter((badge) => unlockIndex >= badge.unlocksAtChapter);
+}
+
+/** Equipped loot chip for the current chapter/unlock frontier. */
+export function equippedLoot(unlockIndex: number) {
+  if (unlockIndex < 0) return null;
+  const index = Math.min(unlockIndex, chapterLoot.length - 1);
+  return chapterLoot[index] ?? null;
+}

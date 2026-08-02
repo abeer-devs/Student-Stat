@@ -8,6 +8,7 @@ type CrtPanelProps = {
   live?: boolean;
 };
 
+/** Matte study instrument. `live` enables play chrome (scan) even under soft shells. */
 export function CrtPanel({
   title,
   meta,
@@ -16,7 +17,10 @@ export function CrtPanel({
   live = false,
 }: CrtPanelProps) {
   return (
-    <div className={["crt-shell", className].join(" ")}>
+    <div
+      className={["crt-shell", className].join(" ")}
+      data-chrome={live ? "play" : undefined}
+    >
       <span className="crt-screw crt-screw-tl" aria-hidden />
       <span className="crt-screw crt-screw-tr" aria-hidden />
       <span className="crt-screw crt-screw-bl" aria-hidden />
@@ -25,7 +29,7 @@ export function CrtPanel({
       <span className="crt-bracket crt-bracket-tr" aria-hidden />
       <span className="crt-bracket crt-bracket-bl" aria-hidden />
       <span className="crt-bracket crt-bracket-br" aria-hidden />
-      <div className="crt-screen">
+      <div className={["crt-screen", live ? "hud-scan" : ""].join(" ")}>
         <div className="terminal-bar relative z-[3]">
           <div className="flex min-w-0 items-center gap-3">
             <div className="terminal-dots" aria-hidden>
@@ -38,7 +42,7 @@ export function CrtPanel({
           {meta ? (
             <p className="shrink-0 data-label text-muted">
               {live ? (
-                <span className="mr-2 inline-block h-1.5 w-1.5 animate-pulse bg-signal align-middle" />
+                <span className="live-dot mr-2 align-middle" />
               ) : null}
               {meta}
             </p>
@@ -47,9 +51,9 @@ export function CrtPanel({
         <div className="relative z-[1]">{children}</div>
       </div>
       <div className="crt-lip" aria-hidden>
-        <span className="data-label text-muted">CRT // MATTE</span>
+        <span className="data-label text-muted">Study instrument</span>
         <span className="crt-led" />
-        <span className="data-label text-signal">PWR</span>
+        <span className="data-label text-signal">{live ? "Live" : "Ready"}</span>
       </div>
     </div>
   );

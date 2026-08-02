@@ -5,10 +5,11 @@ import { Check, LockSimple } from "@phosphor-icons/react";
 import { motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { QuestMap } from "@/components/landing/QuestMap";
+import { LandingMissionClaim } from "@/components/landing/LandingMissionClaim";
+import { ProgressionStrip } from "@/components/landing/ProgressionStrip";
 import { CrtPanel } from "@/components/ui/CrtPanel";
 import { duration, easeMechanical, revealTransition } from "@/lib/motion";
 import {
-  achievements,
   campaignChapters,
   campaignXp,
   CAMPAIGN_XP_TOTAL,
@@ -16,6 +17,8 @@ import {
   chapterProgress,
   CHAPTER_XP,
   dailyMission,
+  initialQuestState,
+  nextUnlockLabel,
   questNodes,
 } from "@/lib/quest";
 
@@ -100,7 +103,7 @@ export function QuestCampaign() {
   return (
     <section
       id="quest"
-      className="scroll-mt-20 border-b border-line"
+      className="scroll-mt-20 border-b border-line nebula-wash"
       aria-label="Playable learning quest"
     >
       <div className="section-shell py-16 md:py-24">
@@ -116,7 +119,9 @@ export function QuestCampaign() {
 
         <div className="mt-8 grid gap-3 border-2 border-line bg-panel sm:grid-cols-[1fr_auto]">
           <div className="px-4 py-4 md:px-5">
-            <p className="data-label text-state">DAILY MISSION // SYS</p>
+            <p className="text-[12px] font-medium tracking-[0.04em] text-state">
+              Daily mission
+            </p>
             <p className="mt-2 font-display text-lg font-medium tracking-[-0.02em] text-ink">
               {dailyMission.title}
             </p>
@@ -139,6 +144,7 @@ export function QuestCampaign() {
                 </span>
               ))}
             </div>
+            <LandingMissionClaim />
           </div>
           <div className="flex items-center justify-between gap-6 border-t border-line px-4 py-4 sm:border-l sm:border-t-0 md:px-5">
             <div>
@@ -156,21 +162,31 @@ export function QuestCampaign() {
         <div className="mt-12 grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-10">
           <div className="lg:sticky lg:top-20 lg:self-start">
             <CrtPanel
-              title="QUESTMAP.SYS"
+              title="Quest map"
               meta={cleared ? "NODE A1 // CLEAR" : `CH ${activeChapter + 1} // RUN`}
               live={!cleared}
             >
               <div className="relative min-h-[168px] border-b border-line">
                 <Image
                   src="/brand/student-stat-quest-matte.png"
-                  alt="A quiet learning corridor with doors, diagrams, and amber path markers"
+                  alt="A quiet learning corridor with doors, diagrams, and violet path markers"
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
                   className="object-cover opacity-80"
                 />
                 <div className="pointer-events-none absolute inset-0" style={{ background: "var(--image-scrim)" }} />
                 <div className="absolute inset-x-0 bottom-0 p-4">
-                  <p className="data-label text-state">QUEST MAP / FRACTIONS</p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-[11px] font-medium tracking-[0.06em] text-state">
+                      Quest map · Fractions
+                    </p>
+                    <span className="border border-state/50 px-1.5 py-0.5 data-label text-state">
+                      STREAK {initialQuestState.streak + activeChapter}D
+                    </span>
+                    <span className="border border-signal/40 px-1.5 py-0.5 data-label text-signal">
+                      NEXT {nextUnlockLabel(activeChapter).toUpperCase()}
+                    </span>
+                  </div>
                   <p className="mt-2 max-w-[28ch] font-display text-xl font-medium tracking-[-0.02em] text-ink">
                     {current.title}
                   </p>
@@ -238,29 +254,6 @@ export function QuestCampaign() {
                 </p>
               </div>
 
-              <div className="border-b border-line px-4 py-3 md:px-5">
-                <p className="data-label text-muted">CHAPTER LOOT</p>
-                <ul className="mt-2 flex flex-wrap gap-1.5">
-                  {chapterLoot.map((item, index) => {
-                    const earned = activeChapter >= index;
-                    return (
-                      <li
-                        key={item.id}
-                        title={earned ? item.label : "Locked"}
-                        className={[
-                          "border px-2 py-1 font-mono text-[11px]",
-                          earned
-                            ? "border-state/50 text-ink"
-                            : "border-line text-muted",
-                        ].join(" ")}
-                      >
-                        {earned ? item.label : "????"}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-
               <div className="grid grid-cols-3 border-b border-line">
                 {[
                   ["CHAPTER", `${activeChapter + 1}/${campaignChapters.length}`],
@@ -295,59 +288,12 @@ export function QuestCampaign() {
               </div>
 
               <div>
-                <p className="px-4 pt-4 data-label text-muted md:px-5">
-                  UNLOCKS
-                </p>
-                <ul className="mt-3 grid grid-cols-4 border-t border-line">
-                  {achievements.map((badge, index) => {
-                    const earned = activeChapter >= badge.unlocksAtChapter;
-                    return (
-                      <li
-                        key={badge.id}
-                        title={earned ? badge.detail : "Locked"}
-                        className={[
-                          "px-3 py-3",
-                          index < 3 ? "border-r border-line" : "",
-                        ].join(" ")}
-                      >
-                        <motion.div
-                          initial={false}
-                          animate={
-                            reduce
-                              ? { opacity: earned ? 1 : 0.4 }
-                              : {
-                                  opacity: earned ? 1 : 0.4,
-                                  scale: earned ? 1 : 0.96,
-                                }
-                          }
-                          transition={{
-                            duration: duration.swap,
-                            ease: easeMechanical,
-                          }}
-                          className="origin-left"
-                        >
-                          <span
-                            className={[
-                              "flex h-5 w-5 items-center justify-center border",
-                              earned
-                                ? "border-state bg-state text-crush"
-                                : "border-line text-muted",
-                            ].join(" ")}
-                          >
-                            {earned ? (
-                              <Check size={11} weight="bold" />
-                            ) : (
-                              <LockSimple size={11} weight="bold" />
-                            )}
-                          </span>
-                          <span className="mt-2 block font-mono text-[11px] leading-[1.35] text-ink">
-                            {badge.label}
-                          </span>
-                        </motion.div>
-                      </li>
-                    );
-                  })}
-                </ul>
+                <ProgressionStrip
+                  unlockIndex={activeChapter}
+                  streak={initialQuestState.streak + activeChapter}
+                  highlight={Boolean(lootFlash)}
+                  compact
+                />
               </div>
             </CrtPanel>
           </div>

@@ -66,12 +66,15 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
-      <body className="min-h-dvh bg-void font-sans text-ink antialiased">
+      <body
+          className="min-h-dvh bg-void font-sans text-ink antialiased"
+          data-chrome="soft"
+        >
         <template
           dangerouslySetInnerHTML={{
             __html: `<!--
 THESIS: Student Stat makes learning state playable and refuses stacked dashboard marketing.
-OWN-WORLD: Dual-theme tactical study surfaces, matte quest worlds, sharp controls, muted citron action, amber mastery.
+OWN-WORLD: Dual-audience violet CRT instrument — soft operate chrome for teachers/parents, play amp for students; purple primary, periwinkle XP, cyan/magenta accents, lime mastery. No amber. Radius 4px.
 STORY: Play a tutor encounter, scroll a linked quest campaign, see role outcomes, then start free.
 FIRST VIEWPORT: Asymmetric offer left and a playable tutor instrument right that earns XP and unlocks a node.
 FORM: Playable quest landing, approved overhaul contract SS-PLAYABLE-01.

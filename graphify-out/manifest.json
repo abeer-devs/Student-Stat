@@ -1,0 +1,517 @@
+{
+  ".vscode/settings.json": {
+    "mtime": 1785656429.251848,
+    "ast_hash": "a01e3336b65c67f30b9589b894a3af7b",
+    "semantic_hash": ""
+  },
+  ".vscode/tasks.json": {
+    "mtime": 1785656435.476447,
+    "ast_hash": "8a61d2a3228b850a98936de3519053b9",
+    "semantic_hash": ""
+  },
+  "app/about/page.tsx": {
+    "mtime": 1785656172.6774886,
+    "ast_hash": "fef5637d1147d7478c85468ae099e298",
+    "semantic_hash": ""
+  },
+  "app/app/layout.tsx": {
+    "mtime": 1785692697.3690486,
+    "ast_hash": "de7a4a53e327322439bd1188de9f4ea9",
+    "semantic_hash": ""
+  },
+  "app/app/page.tsx": {
+    "mtime": 1785692697.4894314,
+    "ast_hash": "42ca8e99118029aac77baf533a4f88a8",
+    "semantic_hash": ""
+  },
+  "app/app/parent/page.tsx": {
+    "mtime": 1785695129.7607512,
+    "ast_hash": "1f74ebfd57147d625fc67e1c3c3a5285",
+    "semantic_hash": ""
+  },
+  "app/app/parent/privacy/page.tsx": {
+    "mtime": 1785692699.4774756,
+    "ast_hash": "0688c3155e3965e3bbadbd5ac2be0f1b",
+    "semantic_hash": ""
+  },
+  "app/app/parent/progress/page.tsx": {
+    "mtime": 1785692699.2444162,
+    "ast_hash": "b04e5f4771458559fadd308f1ca91699",
+    "semantic_hash": ""
+  },
+  "app/app/parent/talk/page.tsx": {
+    "mtime": 1785692699.3731008,
+    "ast_hash": "ffcb3a564e4930a4d6720c2b99b31d84",
+    "semantic_hash": ""
+  },
+  "app/app/student/games/page.tsx": {
+    "mtime": 1785694730.1784444,
+    "ast_hash": "43d91b54cec176ce91c05d786289c615",
+    "semantic_hash": ""
+  },
+  "app/app/student/insights/page.tsx": {
+    "mtime": 1785692698.1488388,
+    "ast_hash": "5b5053c16e8f794436a29a48c69262ca",
+    "semantic_hash": ""
+  },
+  "app/app/student/loadout/page.tsx": {
+    "mtime": 1785694761.365088,
+    "ast_hash": "afab7dc03f3d9bcde64d34af8d8ee47b",
+    "semantic_hash": ""
+  },
+  "app/app/student/page.tsx": {
+    "mtime": 1785695124.8620794,
+    "ast_hash": "2a89ffd47fa22d25f2e6d255ef29d301",
+    "semantic_hash": ""
+  },
+  "app/app/student/path/page.tsx": {
+    "mtime": 1785694730.3836484,
+    "ast_hash": "68d0f820780daa7a2e8db7309e281056",
+    "semantic_hash": ""
+  },
+  "app/app/student/quests/page.tsx": {
+    "mtime": 1785692698.2712355,
+    "ast_hash": "1288114c2ba45318946516ee44223aad",
+    "semantic_hash": ""
+  },
+  "app/app/student/ranks/page.tsx": {
+    "mtime": 1785694730.0679486,
+    "ast_hash": "adba4a91e2306651b3b0014faace21e5",
+    "semantic_hash": ""
+  },
+  "app/app/student/titles/page.tsx": {
+    "mtime": 1785692703.9231439,
+    "ast_hash": "12844bc59bdafcbf4ae548db9aeb2beb",
+    "semantic_hash": ""
+  },
+  "app/app/student/tutor/page.tsx": {
+    "mtime": 1785695144.457273,
+    "ast_hash": "4996fdbe71ee50db3ad056cb9d928e5e",
+    "semantic_hash": ""
+  },
+  "app/app/teacher/interventions/page.tsx": {
+    "mtime": 1785694761.333581,
+    "ast_hash": "4d4fd64f1e0eb1667de64654a96a7533",
+    "semantic_hash": ""
+  },
+  "app/app/teacher/page.tsx": {
+    "mtime": 1785694692.0993886,
+    "ast_hash": "e136b54d78bd02aec33092ecefee2354",
+    "semantic_hash": ""
+  },
+  "app/app/teacher/reports/page.tsx": {
+    "mtime": 1785694692.5370378,
+    "ast_hash": "ca18111c4c1868b008472a10dbe193b0",
+    "semantic_hash": ""
+  },
+  "app/app/teacher/students/[id]/page.tsx": {
+    "mtime": 1785692698.65243,
+    "ast_hash": "cec0da3a61df7b0bd2a5485692cb87c9",
+    "semantic_hash": ""
+  },
+  "app/app/teacher/topics/page.tsx": {
+    "mtime": 1785692698.5247662,
+    "ast_hash": "3366e18538234fc6c19b12d5d9f48142",
+    "semantic_hash": ""
+  },
+  "app/layout.tsx": {
+    "mtime": 1785694730.048899,
+    "ast_hash": "3c99e8a992617f4df9a6a980b968ea84",
+    "semantic_hash": ""
+  },
+  "app/login/page.tsx": {
+    "mtime": 1785694867.872317,
+    "ast_hash": "a72faf2c262054d0ed212dc887712442",
+    "semantic_hash": ""
+  },
+  "app/page.tsx": {
+    "mtime": 1785692695.5250716,
+    "ast_hash": "503fade366afa0655ce30ad54290ac43",
+    "semantic_hash": ""
+  },
+  "app/pricing/page.tsx": {
+    "mtime": 1785693581.5223813,
+    "ast_hash": "a8f729fc55783298ff9ab70317e937e9",
+    "semantic_hash": ""
+  },
+  "components/app/ClaimMissionButton.tsx": {
+    "mtime": 1785692700.7935047,
+    "ast_hash": "3d95ec41c54e348583689ed90e403c31",
+    "semantic_hash": ""
+  },
+  "components/app/PageChrome.tsx": {
+    "mtime": 1785694680.3448737,
+    "ast_hash": "b9a3977b7d11941fbffdb38e8ff501d6",
+    "semantic_hash": ""
+  },
+  "components/app/ProductShell.tsx": {
+    "mtime": 1785694675.126261,
+    "ast_hash": "43267d6ba6676508450f985b05e207ac",
+    "semantic_hash": ""
+  },
+  "components/footer/SiteFooter.tsx": {
+    "mtime": 1785656172.7073047,
+    "ast_hash": "96a85478c6a2cd77792d1af596dcd218",
+    "semantic_hash": ""
+  },
+  "components/game/GameStatBar.tsx": {
+    "mtime": 1785695123.3087997,
+    "ast_hash": "7d5f8d9815cf0669a19a918b77fc127b",
+    "semantic_hash": ""
+  },
+  "components/hud/EquippedMeta.tsx": {
+    "mtime": 1785692704.3103697,
+    "ast_hash": "c4ff61bee470e2c0dd20d33b6e2d6ba8",
+    "semantic_hash": ""
+  },
+  "components/hud/LoadoutCard.tsx": {
+    "mtime": 1785695147.9732578,
+    "ast_hash": "b1bd130925d645b836a196d6dd98275a",
+    "semantic_hash": ""
+  },
+  "components/hud/SubjectCard.tsx": {
+    "mtime": 1785692701.6815004,
+    "ast_hash": "abb16abdbee35caa4f75344489e9afc2",
+    "semantic_hash": ""
+  },
+  "components/hud/VertGauge.tsx": {
+    "mtime": 1785692701.489317,
+    "ast_hash": "a8f59fae2407d29485805c825287388b",
+    "semantic_hash": ""
+  },
+  "components/hud/subjectIcons.ts": {
+    "mtime": 1785692704.4055054,
+    "ast_hash": "b8f890ea2b6aa82eddef39db3ab0b3f6",
+    "semantic_hash": ""
+  },
+  "components/landing/AchievementBay.tsx": {
+    "mtime": 1785692873.5398548,
+    "ast_hash": "87cdff056f99ae9897e49e76d2a24baf",
+    "semantic_hash": ""
+  },
+  "components/landing/BootOverlay.tsx": {
+    "mtime": 1785692702.8022628,
+    "ast_hash": "b8da8387d39d462082948cc3cc46b41d",
+    "semantic_hash": ""
+  },
+  "components/landing/FinalCta.tsx": {
+    "mtime": 1785694700.7293956,
+    "ast_hash": "0ef90b55dbb8491f26884c4a08bd85f6",
+    "semantic_hash": ""
+  },
+  "components/landing/GalaxyGrid.tsx": {
+    "mtime": 1785692703.487228,
+    "ast_hash": "d8c1c52ebb13d3fcbaad8bd81cdeac18",
+    "semantic_hash": ""
+  },
+  "components/landing/GameCenter.tsx": {
+    "mtime": 1785692703.3689408,
+    "ast_hash": "45c8ef024e05ea3f3517ee6b35a80ed4",
+    "semantic_hash": ""
+  },
+  "components/landing/Hero.tsx": {
+    "mtime": 1785695127.0549858,
+    "ast_hash": "16bccfe6c649bb93a760c543470fdea3",
+    "semantic_hash": ""
+  },
+  "components/landing/LandingMissionClaim.tsx": {
+    "mtime": 1785692700.946241,
+    "ast_hash": "bf7fdcf75a42bcebfe0338bf4917e019",
+    "semantic_hash": ""
+  },
+  "components/landing/LeaderboardTabs.tsx": {
+    "mtime": 1785695117.302228,
+    "ast_hash": "f548581eec99a00a4c64816cd1f43e07",
+    "semantic_hash": ""
+  },
+  "components/landing/ProgressionStrip.tsx": {
+    "mtime": 1785692696.6587095,
+    "ast_hash": "4f3ca4fb430e4889f27dd98ee1be30d4",
+    "semantic_hash": ""
+  },
+  "components/landing/QuestCampaign.tsx": {
+    "mtime": 1785694753.547689,
+    "ast_hash": "b6fb9371adf2da2161ab46ecc1870fff",
+    "semantic_hash": ""
+  },
+  "components/landing/QuestMap.tsx": {
+    "mtime": 1785656172.710289,
+    "ast_hash": "5da2b1fd89e7b82f3bc39d0d657ce7d8",
+    "semantic_hash": ""
+  },
+  "components/landing/RanksTeaser.tsx": {
+    "mtime": 1785692928.1596904,
+    "ast_hash": "d3c45b92353a54a28fba1c4a9c5d905b",
+    "semantic_hash": ""
+  },
+  "components/landing/Roles.tsx": {
+    "mtime": 1785694755.19974,
+    "ast_hash": "fd5684127ba811a600fc57bebe00d987",
+    "semantic_hash": ""
+  },
+  "components/landing/SeasonStrip.tsx": {
+    "mtime": 1785692788.0581994,
+    "ast_hash": "766d3b3cb586bfc6dd3dcff48d237735",
+    "semantic_hash": ""
+  },
+  "components/landing/TitleVault.tsx": {
+    "mtime": 1785692702.9020586,
+    "ast_hash": "e85913db8c29d80ba1b5b6633c476620",
+    "semantic_hash": ""
+  },
+  "components/layout/AppShell.tsx": {
+    "mtime": 1785692695.9353676,
+    "ast_hash": "59b29d86d61e4dab537be06ce8448a33",
+    "semantic_hash": ""
+  },
+  "components/login/LoginForm.tsx": {
+    "mtime": 1785692695.743685,
+    "ast_hash": "b38149da635786470532866b86a7efc3",
+    "semantic_hash": ""
+  },
+  "components/nav/SiteNav.tsx": {
+    "mtime": 1785694698.8378637,
+    "ast_hash": "8aed1441c5bbca0c9ae5f259e12e8cb9",
+    "semantic_hash": ""
+  },
+  "components/theme/ThemeProvider.tsx": {
+    "mtime": 1785656172.6911302,
+    "ast_hash": "83c606a54896a0c411e226df287d9d08",
+    "semantic_hash": ""
+  },
+  "components/theme/ThemeToggle.tsx": {
+    "mtime": 1785656172.6784856,
+    "ast_hash": "d679c1709adb70624f793a8129440b76",
+    "semantic_hash": ""
+  },
+  "components/ui/Badge.tsx": {
+    "mtime": 1785694680.9049642,
+    "ast_hash": "2766fe3e016a451523c64cfdb503223f",
+    "semantic_hash": ""
+  },
+  "components/ui/Button.tsx": {
+    "mtime": 1785694680.5995295,
+    "ast_hash": "ff7155f14d20e698072437779f1c57a1",
+    "semantic_hash": ""
+  },
+  "components/ui/CrtPanel.tsx": {
+    "mtime": 1785694679.3420787,
+    "ast_hash": "8dbd06bb821bf2646fba11ec3d8af39b",
+    "semantic_hash": ""
+  },
+  "components/ui/Input.tsx": {
+    "mtime": 1785656172.6784856,
+    "ast_hash": "ec98b820b01c8293963381ebefdfbd59",
+    "semantic_hash": ""
+  },
+  "eslint.config.mjs": {
+    "mtime": 1785656172.710289,
+    "ast_hash": "eca8087d57a50ca0989acb3670148ab6",
+    "semantic_hash": ""
+  },
+  "lib/auth/demo.ts": {
+    "mtime": 1785692696.7716703,
+    "ast_hash": "346e341f147dfeb9fe7dd2abf023e4e4",
+    "semantic_hash": ""
+  },
+  "lib/auth/roles.ts": {
+    "mtime": 1785692700.4483747,
+    "ast_hash": "82e641c37f1879fc619f72f2be01b279",
+    "semantic_hash": ""
+  },
+  "lib/demo/achievementsCatalog.ts": {
+    "mtime": 1785692702.165218,
+    "ast_hash": "a2b15dcee8c674660c7af282f7baf622",
+    "semantic_hash": ""
+  },
+  "lib/demo/cosmetics.ts": {
+    "mtime": 1785692702.5379126,
+    "ast_hash": "acd30fe0db931ec9ef14372a21c30db9",
+    "semantic_hash": ""
+  },
+  "lib/demo/data.ts": {
+    "mtime": 1785692697.0634856,
+    "ast_hash": "8d6cbc15780b0d6ae890708aaeca7200",
+    "semantic_hash": ""
+  },
+  "lib/demo/games.ts": {
+    "mtime": 1785692702.4740126,
+    "ast_hash": "23c7fe18153bdcb09075fd520f915679",
+    "semantic_hash": ""
+  },
+  "lib/demo/leaderboards.ts": {
+    "mtime": 1785692702.3898182,
+    "ast_hash": "88accfa7429e3108b80460d5bc5a4ef7",
+    "semantic_hash": ""
+  },
+  "lib/demo/seasons.ts": {
+    "mtime": 1785692702.2598946,
+    "ast_hash": "ef7e399763edff17420e9324892d088f",
+    "semantic_hash": ""
+  },
+  "lib/demo/subjects.ts": {
+    "mtime": 1785692701.3580139,
+    "ast_hash": "819ea56cbd179014de334b858f2a0277",
+    "semantic_hash": ""
+  },
+  "lib/demo/titles.ts": {
+    "mtime": 1785692702.07122,
+    "ast_hash": "b5af86467f7bed88bc679cbe791bb9d3",
+    "semantic_hash": ""
+  },
+  "lib/game/actions.ts": {
+    "mtime": 1785692700.6088247,
+    "ast_hash": "d43db224c21a5efb2c1d0b71d4084aab",
+    "semantic_hash": ""
+  },
+  "lib/game/loadoutStore.ts": {
+    "mtime": 1785692702.6200998,
+    "ast_hash": "26c3288f6692b8cec4b79855669a49e0",
+    "semantic_hash": ""
+  },
+  "lib/game/rarity.ts": {
+    "mtime": 1785692934.2598298,
+    "ast_hash": "973608b5852d641bbeb4108a5b3a682a",
+    "semantic_hash": ""
+  },
+  "lib/motion.ts": {
+    "mtime": 1785656172.710289,
+    "ast_hash": "25f936fc046920541d20999fc822871a",
+    "semantic_hash": ""
+  },
+  "lib/quest.ts": {
+    "mtime": 1785694878.663279,
+    "ast_hash": "df48c70478def50959da08b9979fbb60",
+    "semantic_hash": ""
+  },
+  "lib/supabase/client.ts": {
+    "mtime": 1785692699.9873488,
+    "ast_hash": "ceaa86c667b089ae239fbc533fd7f427",
+    "semantic_hash": ""
+  },
+  "lib/supabase/middleware.ts": {
+    "mtime": 1785692700.3020277,
+    "ast_hash": "83bfe7077318a00ccb1d1ca1dc3805f6",
+    "semantic_hash": ""
+  },
+  "lib/supabase/server.ts": {
+    "mtime": 1785692700.163173,
+    "ast_hash": "04095ec352e54dece4efaef814b8b05f",
+    "semantic_hash": ""
+  },
+  "middleware.ts": {
+    "mtime": 1785692696.9096868,
+    "ast_hash": "e2dd995e7be9df273c80e786034268a4",
+    "semantic_hash": ""
+  },
+  "next.config.ts": {
+    "mtime": 1785692479.3922508,
+    "ast_hash": "d0a2f0f15862e3c4dc7436033663c7b6",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1785689050.3936715,
+    "ast_hash": "fba343ecf9dfffebb91aa36e4891d663",
+    "semantic_hash": ""
+  },
+  "postcss.config.mjs": {
+    "mtime": 1785656172.6784856,
+    "ast_hash": "481fac0fdecd70e1821cc30b86030c1a",
+    "semantic_hash": ""
+  },
+  "supabase/migrations/20260802100000_core_game_state.sql": {
+    "mtime": 1785692699.6445656,
+    "ast_hash": "ebba9cc2b32bd4f5af77c2976ee7039f",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1785656172.6946778,
+    "ast_hash": "a91a6bdac865397a8af6fdc55c8f924a",
+    "semantic_hash": ""
+  },
+  "PRODUCT.md": {
+    "mtime": 1785692696.0231125,
+    "ast_hash": "e8b9baa42a4a44c151d400cd34f73688",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1785656622.7299378,
+    "ast_hash": "15c4fa47f32d61b679bac3c221a0453a",
+    "semantic_hash": ""
+  },
+  "docs/DECISION_LOG.md": {
+    "mtime": 1785694746.3193142,
+    "ast_hash": "e9a67a55ea8e44d93023fbab45b9afd9",
+    "semantic_hash": ""
+  },
+  "docs/DESIGN.md": {
+    "mtime": 1785694747.3820367,
+    "ast_hash": "13e1d21ff745d8221228f9113f0543ee",
+    "semantic_hash": ""
+  },
+  "docs/SUPABASE.md": {
+    "mtime": 1785692701.1081548,
+    "ast_hash": "6ed720b750be64769301562375388c35",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/final-desktop.png": {
+    "mtime": 1785611462.3348215,
+    "ast_hash": "681e734da58b20c7455d3c7fc08be86c",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/final-mobile.png": {
+    "mtime": 1785611463.7438524,
+    "ast_hash": "ab3e03132e55a11f61c87de82b6a460e",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/light-theme.png": {
+    "mtime": 1785639056.4822347,
+    "ast_hash": "312782bf23ea9ca1e918cb740bf96b77",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/quest-ch2.png": {
+    "mtime": 1785611283.4710336,
+    "ast_hash": "08dca629fc3f5cbecd6731a966ce7b14",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/quest-ch4.png": {
+    "mtime": 1785611284.3810709,
+    "ast_hash": "c47a78b53ca5aeac8a4bd41260a485d6",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/quest-compact.png": {
+    "mtime": 1785611375.6709704,
+    "ast_hash": "932ae2977997e4622e70243cae0d5cdc",
+    "semantic_hash": ""
+  },
+  "public/brand/hero-world.png": {
+    "mtime": 1785604161.0594366,
+    "ast_hash": "8a245da29fc0746bf4c11755026594bd",
+    "semantic_hash": ""
+  },
+  "public/brand/login-world.png": {
+    "mtime": 1785604150.381552,
+    "ast_hash": "f0ae42e87640f1901f06e78b63cd6740",
+    "semantic_hash": ""
+  },
+  "public/brand/logo.png": {
+    "mtime": 1785603175.3469176,
+    "ast_hash": "c5113d0fd0484f753f973cb1dcf45c15",
+    "semantic_hash": ""
+  },
+  "public/brand/student-stat-quest-matte.png": {
+    "mtime": 1785607989.9460244,
+    "ast_hash": "15835d711849109d324d3cfa9cf47d77",
+    "semantic_hash": ""
+  },
+  "public/brand/student-stat-world-matte.png": {
+    "mtime": 1785607995.9694145,
+    "ast_hash": "85304b8ad29052d5542c3c3956511832",
+    "semantic_hash": ""
+  },
+  "lib/format.ts": {
+    "mtime": 1785695115.3288915,
+    "ast_hash": "fe78794cec60b4ef56720865574f39b1",
+    "semantic_hash": ""
+  }
+}

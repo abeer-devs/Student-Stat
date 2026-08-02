@@ -7,7 +7,12 @@ import { SiteNav } from "@/components/nav/SiteNav";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const hideFooter = pathname === "/login";
+  const isApp = pathname.startsWith("/app");
+  const hideFooter = pathname === "/login" || isApp;
+
+  if (isApp) {
+    return <>{children}</>;
+  }
 
   return (
     <>

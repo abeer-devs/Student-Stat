@@ -1,86 +1,105 @@
 import type { Metadata } from "next";
-import { Check, LockSimple } from "@phosphor-icons/react/dist/ssr";
+import { Suspense } from "react";
 import { LoginForm } from "@/components/login/LoginForm";
+import { CrtPanel } from "@/components/ui/CrtPanel";
+import { GameStatBar } from "@/components/game/GameStatBar";
+import { VertGauge } from "@/components/hud/VertGauge";
+import { crystalsFromXp, QUEST_BASE_XP } from "@/lib/quest";
 
 export const metadata: Metadata = {
   title: "Start free",
-  description: "Join Student Stat early access. Start free or sign in.",
+  description: "Enter Student Stat as a student, teacher, or parent.",
 };
+
+const previewXp = QUEST_BASE_XP;
 
 export default function LoginPage() {
   return (
-    <div className="border-b border-line">
-      <div className="section-shell grid min-h-[calc(100dvh-3.5rem)] md:grid-cols-[5fr_7fr]">
-        <div className="flex items-center py-14 pr-0 md:border-r md:border-line md:pr-10 lg:pr-16">
-          <div className="w-full">
-            <h1 className="font-display text-[var(--type-h2)] font-medium tracking-[-0.035em] text-ink">
-              Claim your seat.
-            </h1>
-            <p className="mt-4 max-w-[38ch] text-sm leading-[1.65] text-muted">
-              Start free or sign back in. Early access fills by cohort,
-              students and classrooms first.
+    <div className="border-b border-line bg-void">
+      <div className="section-shell py-8 md:py-10">
+        <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="font-display text-2xl font-medium tracking-[-0.03em] text-ink md:text-3xl">
+              Student Stat
             </p>
-            <div className="mt-10">
-              <LoginForm />
-            </div>
+            <p className="mt-1 data-label text-muted">MISSION CONTROL</p>
           </div>
+          <p className="max-w-[36ch] text-sm leading-[1.6] text-muted">
+            Matte CRT loadout. Phosphor accents stay scarce. Sign up seeds
+            progress in Supabase.
+          </p>
+        </header>
+
+        <GameStatBar
+          streak={14}
+          xp={previewXp}
+          crystals={crystalsFromXp(previewXp)}
+          rank={23}
+          illustrative
+          className="mb-6"
+        />
+
+        <div className="grid items-stretch gap-4 lg:grid-cols-[auto_minmax(0,1fr)_auto]">
+          <aside
+            className="hidden gap-4 self-center lg:flex lg:flex-col"
+            aria-hidden
+          >
+            <VertGauge label="XP" level={12} fill={0.72} tone="signal" />
+            <VertGauge label="INT" level={9} fill={0.55} tone="state" />
+          </aside>
+
+          <CrtPanel title="Sign in" meta="Ready" live>
+            <div className="border-b border-line px-4 py-5 md:px-6">
+              <p className="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-medium tracking-[-0.035em] text-ink">
+                Enter the OS.
+              </p>
+              <p className="mt-2 max-w-[42ch] text-sm leading-[1.65] text-muted">
+                The future belongs to explorers who finish the next node, not
+                the next glow.
+              </p>
+            </div>
+            <div className="px-4 py-6 md:px-6">
+              <Suspense
+                fallback={
+                  <div
+                    className="h-64 border border-line bg-void"
+                    aria-hidden
+                  />
+                }
+              >
+                <LoginForm />
+              </Suspense>
+              <p className="mt-6 text-[11px] text-muted">
+                Quest session ready when you are.
+              </p>
+            </div>
+          </CrtPanel>
+
+          <aside
+            className="hidden gap-4 self-center lg:flex lg:flex-col"
+            aria-hidden
+          >
+            <VertGauge label="STR" level={8} fill={0.48} tone="alert" />
+            <VertGauge label="DEX" level={11} fill={0.66} tone="state" />
+          </aside>
         </div>
 
-        <div className="relative hidden min-h-[560px] overflow-hidden hairline-grid md:block">
-          <div className="absolute inset-x-10 top-1/2 -translate-y-1/2 border border-line bg-panel">
-            <div className="flex items-center justify-between border-b border-line px-4 py-3">
-              <span className="data-label text-muted">YOUR FIRST PATH</span>
-              <span className="data-label text-signal">READY</span>
+        <footer className="mt-6 border border-line bg-panel px-4 py-4 md:px-5">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="data-label text-muted">COHORT · SEASON 1</p>
+              <p className="mt-1 font-mono text-sm text-ink">
+                GENESIS · 82% to next rank
+              </p>
             </div>
-            <div className="p-8">
-              <div className="flex items-center">
-                {[
-                  { label: "Profile", state: "done" },
-                  { label: "Baseline", state: "active" },
-                  { label: "First skill", state: "locked" },
-                ].map((item, index) => (
-                  <div key={item.label} className="flex min-w-0 flex-1 items-center">
-                    <div>
-                      <span
-                        className={[
-                          "flex h-9 w-9 items-center justify-center border",
-                          item.state === "done"
-                            ? "border-state bg-state text-void"
-                            : item.state === "active"
-                              ? "border-signal bg-signal text-void"
-                              : "border-line bg-panel text-muted",
-                        ].join(" ")}
-                      >
-                        {item.state === "done" ? (
-                          <Check size={16} weight="bold" />
-                        ) : item.state === "locked" ? (
-                          <LockSimple size={15} />
-                        ) : (
-                          <span className="h-1.5 w-1.5 bg-void" />
-                        )}
-                      </span>
-                      <span className="mt-3 block data-label text-muted">
-                        {item.label.toUpperCase()}
-                      </span>
-                    </div>
-                    {index < 2 ? (
-                      <span
-                        className={[
-                          "mb-7 h-px flex-1",
-                          index === 0 ? "bg-state" : "bg-line",
-                        ].join(" ")}
-                      />
-                    ) : null}
-                  </div>
-                ))}
-              </div>
-            </div>
-            <p className="border-t border-line px-4 py-3 text-xs leading-[1.6] text-muted">
-              Set up your learning baseline, then Student Stat turns each session
-              into a visible path forward.
+            <p className="font-mono text-xs text-muted">
+              NEXT UNLOCK · Legendary AI Mentor 1/2
             </p>
           </div>
-        </div>
+          <div className="matte-meter mt-3 is-signal">
+            <span style={{ transform: "scaleX(0.82)" }} />
+          </div>
+        </footer>
       </div>
     </div>
   );

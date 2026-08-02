@@ -138,7 +138,7 @@ export function Roles() {
         <div className="mt-6">
           <CrtPanel
             title={`VIEW.${current.label.toUpperCase()}`}
-            meta="ILLUSTRATIVE"
+            meta="Illustrative"
           >
             <div
               id={`${baseId}-panel-${current.id}`}

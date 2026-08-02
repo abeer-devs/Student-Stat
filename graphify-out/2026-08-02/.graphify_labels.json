@@ -1,0 +1,23 @@
+{
+  "0": "app/page.tsx",
+  "1": "quest.ts",
+  "2": "data.ts",
+  "3": "LoginForm.tsx",
+  "4": "student/page.tsx",
+  "5": "Student Stat Design System",
+  "6": "compilerOptions",
+  "7": "dependencies",
+  "8": "app/layout.tsx",
+  "9": "pricing/page.tsx",
+  "10": "devDependencies",
+  "11": "SubjectCard.tsx",
+  "12": "demo.ts",
+  "13": "Product",
+  "14": "games/page.tsx",
+  "15": "eslint.config.mjs",
+  "16": "about/page.tsx",
+  "17": "Supabase setup",
+  "18": "app/app/page.tsx",
+  "19": "next.config.ts",
+  "20": "postcss.config.mjs"
+}

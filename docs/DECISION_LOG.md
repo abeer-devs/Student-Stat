@@ -42,9 +42,41 @@ Phase 2 replaces the visual system from D002, D003, D004, and D007. Product trut
 | D027 | Combo, daily mission, heat week, and chapter loot join the playable surface | Gamification stays product-state, not neon decoration |
 | D028 | Retro is amplified via CRT overlay, HUD corner bezels, and phosphor raster, not a new palette | Same materials and layout; the page reads like a matte CRT study terminal |
 
+## 2026-08-02 Phase 3: Demo auth + role apps
+
+| ID | Decision | Rationale |
+| --- | --- | --- |
+| D029 | Auth is browser demo session (cookie + local registry), not a real IdP | Unlocks Operate UIs without blocking on backend |
+| D030 | Three role apps under `/app/{student,teacher,parent}` with distinct IA | Matches product audiences; middleware enforces role boundaries |
+| D031 | Shared illustrative dataset in `lib/demo` feeds student, teacher, and parent views | Keeps numbers coherent across roles without claiming live school data |
+| D032 | Teacher transparency = roster reach + topic heat + student trajectory | Surfaces “where students are” before customization or predictive tooling |
+| D033 | Login waitlist success is replaced by enter-app redirect | Phase 3 is an operable shell, not early-access capture |
+
+## 2026-08-02 Phase 4: Supabase + gamified OS
+
+| ID | Decision | Rationale |
+| --- | --- | --- |
+| D034 | Supabase Auth + Postgres own profiles and student game state | Replaces demo cookies with a real backend while keeping the existing `/app` IA |
+| D035 | Gamification chrome on landing, login, student, and parent only | Teacher stays transparency/analytics; game language would distract from class signal |
+| D036 | Signup trigger seeds student_progress, mission, and starter badges | First login is not an empty void |
+| D037 | Landing stays playable client-side; signed-in tutor clears sync via server actions | Marketing remains usable without credentials; accounts persist XP |
+| D038 | Retro HUD refs translated to matte CRT with 33% accent budget | Matte-first; accents stay flat fills |
+| D039 | Dual CRT + synthwave tokens introduced | Later superseded for primary role by D042 |
+| D040 | Soft teacher campaign: season strip + class climb by mastery | Teachers stay transparency-first; no personal XP/crystals HUD |
+| D041 | Titles, leaderboards, games stay illustrative + localStorage loadout | School sync and live boards deferred |
+| D042 | Primary accent is muted purple (`--signal`); olive is `--phosphor-lit` | Purple retro primary in dark and light; CRT olive reserved for mastery meters |
+| D043 | Subject galaxies use Phosphor marks, not stock photography | Picsum planets were unrelated and broke product honesty |
+| D044 | Accent budget ~40% flat fills; HUD scan / LIVE / live corners amp | Louder arcade CRT without outer neon blooms |
+| D045 | Synthwave secondary remap + ~55% game-surface neon | Hotter purple/cyan dual neon; magenta-rose/amber/mint support; dual nebula + inset neon-edge |
+| D046 | Arcade secondary cast + heat ramp | Lime / coin gold / hot magenta / electric cyan; 14-day heat = cyan→magenta |
+| D047 | Scrap amber; FE-inspired secondary cast | `--state` = electric periwinkle; secondaries = lime · periwinkle · magenta · cyan only |
+| D048 | Dual-audience chrome dial soft/play | Quieter global CRT; teacher/parent soft; student + live CRT play; radius 4px; human labels |
+
 ## Deferred
 
-- Real authentication & authorization
-- Student / teacher / parent dashboards
-- AI tutor API, curriculum engine, payments
+- Real AI tutor API, curriculum engine, payments
+- School-wide live leaderboards, boss battles, paid cosmetics
+- Multi-class compare, custom skill-tree builders, push notifications
+- Teacher class membership tables replacing illustrative roster
+- Playable mini-game engines (cards deep-link only)
 - Offline sync, localization beyond English
