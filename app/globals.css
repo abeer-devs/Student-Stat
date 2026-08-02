@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-void: var(--void);
+  --color-panel: var(--panel);
+  --color-panel-raised: var(--panel-raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-signal: var(--signal);
+  --color-state: var(--state);
+  --color-alert: var(--alert);
+  --color-crush: var(--crush);
+
+  /* Compatibility aliases for supporting pages during this visual migration. */
+  --color-bg: var(--void);
+  --color-surface: var(--panel);
+  --color-surface-2: var(--panel-raised);
+  --color-border: var(--line);
+  --color-text: var(--ink);
+  --color-teal: var(--signal);
+  --color-teal-dim: var(--signal);
+  --color-gold: var(--state);
+  --color-magenta: var(--alert);
+
+  --font-display: var(--font-space-grotesk);
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-ibm-plex-mono);
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-pill: 2px;
+}
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --void: #0c0b09;
+  --panel: #14120e;
+  --panel-raised: #1c1913;
+  --line: #38342a;
+  --ink: #eee9dd;
+  --muted: #aaa395;
+  --signal: #d6e58a;
+  --state: #d99a3d;
+  --alert: #c96f54;
+  --crush: #0c0b09;
+  --raster: rgb(238 233 221 / 0.025);
+  --image-scrim: rgb(12 11 9 / 0.5);
+  --hero-scrim: rgb(12 11 9 / 0.55);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --void: #f2efe6;
+  --panel: #fffcf5;
+  --panel-raised: #ebe6d8;
+  --line: #cfc7b4;
+  --ink: #1a1812;
+  --muted: #6d675a;
+  --signal: #7a8a2e;
+  --state: #b8741f;
+  --alert: #b4533a;
+  --crush: #12100c;
+  --raster: rgb(26 24 18 / 0.035);
+  --image-scrim: rgb(242 239 230 / 0.28);
+  --hero-scrim: rgb(242 239 230 / 0.52);
+}
+
+:root {
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  --type-data: 0.6875rem;
+  --type-label: 0.75rem;
+  --type-body-sm: 0.875rem;
+  --type-body: 1rem;
+  --type-h3: clamp(1.375rem, 2.2vw, 1.75rem);
+  --type-h2: clamp(2rem, 4vw, 3.25rem);
+  --type-hero: clamp(3rem, 6.5vw, 6rem);
+
+  --ease-mechanical: cubic-bezier(0.16, 1, 0.3, 1);
+  --z-nav: 40;
+  --z-menu: 50;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+
+  body {
+    margin: 0;
+    background: var(--void);
+    color: var(--ink);
+    font-family: var(--font-geist), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--signal);
+    color: var(--crush);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .graph-paper {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .hairline-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--line) 38%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--line) 38%, transparent) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  .retro-raster {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 3px,
+      var(--raster) 3px,
+      var(--raster) 4px
+    );
+  }
+
+  .data-label {
+    font-family: var(--font-ibm-plex-mono), monospace;
+    font-size: var(--type-data);
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+  }
+
+  .section-shell {
+    width: min(100% - 2rem, 1400px);
+    margin-inline: auto;
+  }
+
+  @media (min-width: 1024px) {
+    .section-shell {
+      width: min(100% - 4rem, 1400px);
+    }
+  }
+}
