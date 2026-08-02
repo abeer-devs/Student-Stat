@@ -5,6 +5,7 @@ import { Check, LockSimple } from "@phosphor-icons/react";
 import { motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { QuestMap } from "@/components/landing/QuestMap";
+import { CrtPanel } from "@/components/ui/CrtPanel";
 import { duration, easeMechanical, revealTransition } from "@/lib/motion";
 import {
   achievements,
@@ -113,9 +114,9 @@ export function QuestCampaign() {
           </p>
         </div>
 
-        <div className="mt-8 grid gap-3 border border-line bg-panel sm:grid-cols-[1fr_auto]">
+        <div className="mt-8 grid gap-3 border-2 border-line bg-panel sm:grid-cols-[1fr_auto]">
           <div className="px-4 py-4 md:px-5">
-            <p className="data-label text-state">DAILY MISSION</p>
+            <p className="data-label text-state">DAILY MISSION // SYS</p>
             <p className="mt-2 font-display text-lg font-medium tracking-[-0.02em] text-ink">
               {dailyMission.title}
             </p>
@@ -154,7 +155,11 @@ export function QuestCampaign() {
 
         <div className="mt-12 grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-10">
           <div className="lg:sticky lg:top-20 lg:self-start">
-            <div className="overflow-hidden border border-line bg-panel">
+            <CrtPanel
+              title="QUESTMAP.SYS"
+              meta={cleared ? "NODE A1 // CLEAR" : `CH ${activeChapter + 1} // RUN`}
+              live={!cleared}
+            >
               <div className="relative min-h-[168px] border-b border-line">
                 <Image
                   src="/brand/student-stat-quest-matte.png"
@@ -164,7 +169,6 @@ export function QuestCampaign() {
                   className="object-cover opacity-80"
                 />
                 <div className="pointer-events-none absolute inset-0" style={{ background: "var(--image-scrim)" }} />
-                <div className="pointer-events-none absolute inset-0 retro-raster" />
                 <div className="absolute inset-x-0 bottom-0 p-4">
                   <p className="data-label text-state">QUEST MAP / FRACTIONS</p>
                   <p className="mt-2 max-w-[28ch] font-display text-xl font-medium tracking-[-0.02em] text-ink">
@@ -210,7 +214,7 @@ export function QuestCampaign() {
                   </p>
                 </div>
                 <div
-                  className="mt-3 h-1.5 w-full overflow-hidden bg-void"
+                  className="pixel-meter mt-3 overflow-hidden"
                   role="progressbar"
                   aria-valuemin={0}
                   aria-valuemax={CAMPAIGN_XP_TOTAL}
@@ -218,7 +222,6 @@ export function QuestCampaign() {
                   aria-label="Campaign experience earned"
                 >
                   <motion.div
-                    className="h-full origin-left bg-signal"
                     initial={false}
                     animate={{ scaleX: xpRatio }}
                     transition={
@@ -284,7 +287,7 @@ export function QuestCampaign() {
                   initial={reduce ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: duration.swap, ease: easeMechanical }}
-                  className="mt-3 text-sm leading-[1.65] text-ink"
+                  className="mt-3 font-mono text-sm leading-[1.65] text-ink caret-blink"
                 >
                   {current.tutor}
                 </motion.p>
@@ -346,11 +349,11 @@ export function QuestCampaign() {
                   })}
                 </ul>
               </div>
-            </div>
+            </CrtPanel>
           </div>
 
           <div>
-            <div className="flex items-center gap-2 border border-line bg-panel p-2">
+            <div className="flex items-center gap-2 border-2 border-line bg-panel p-2">
               <span className="px-2 data-label text-muted">CHAPTER</span>
               <div className="flex flex-1 gap-1.5">
                 {campaignChapters.map((chapter, index) => {

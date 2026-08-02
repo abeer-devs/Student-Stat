@@ -12,7 +12,6 @@
   --color-alert: var(--alert);
   --color-crush: var(--crush);
 
-  /* Compatibility aliases for supporting pages during this visual migration. */
   --color-bg: var(--void);
   --color-surface: var(--panel);
   --color-surface-2: var(--panel-raised);
@@ -34,36 +33,50 @@
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
-  --void: #0c0b09;
-  --panel: #14120e;
-  --panel-raised: #1c1913;
-  --line: #38342a;
-  --ink: #eee9dd;
-  --muted: #aaa395;
-  --signal: #d6e58a;
-  --state: #d99a3d;
+  --void: #070605;
+  --panel: #0e0c09;
+  --panel-raised: #16130e;
+  --line: #4a4233;
+  --ink: #e8e2d0;
+  --muted: #9a927f;
+  --signal: #c8dc6a;
+  --state: #e8a030;
   --alert: #c96f54;
-  --crush: #0c0b09;
-  --raster: rgb(238 233 221 / 0.025);
-  --image-scrim: rgb(12 11 9 / 0.5);
-  --hero-scrim: rgb(12 11 9 / 0.55);
+  --crush: #070605;
+  --raster: rgb(232 226 208 / 0.11);
+  --raster-fine: rgb(200 220 106 / 0.07);
+  --phosphor: rgb(200 220 106 / 0.14);
+  --bezel: #3f372c;
+  --bezel-hi: rgb(232 226 208 / 0.28);
+  --bezel-lo: rgb(0 0 0 / 0.75);
+  --image-scrim: rgb(7 6 5 / 0.58);
+  --hero-scrim: rgb(7 6 5 / 0.68);
+  --vignette: rgb(7 6 5 / 0.72);
+  --screen-tint: rgb(200 220 106 / 0.035);
 }
 
 [data-theme="light"] {
   color-scheme: light;
-  --void: #f2efe6;
-  --panel: #fffcf5;
-  --panel-raised: #ebe6d8;
-  --line: #cfc7b4;
-  --ink: #1a1812;
-  --muted: #6d675a;
-  --signal: #7a8a2e;
-  --state: #b8741f;
+  --void: #e8e2d0;
+  --panel: #f5f0e2;
+  --panel-raised: #ddd5c0;
+  --line: #b8ad92;
+  --ink: #1a1710;
+  --muted: #6a6354;
+  --signal: #5f7020;
+  --state: #a86a14;
   --alert: #b4533a;
   --crush: #12100c;
-  --raster: rgb(26 24 18 / 0.035);
-  --image-scrim: rgb(242 239 230 / 0.28);
-  --hero-scrim: rgb(242 239 230 / 0.52);
+  --raster: rgb(26 23 16 / 0.1);
+  --raster-fine: rgb(95 112 32 / 0.075);
+  --phosphor: rgb(95 112 32 / 0.1);
+  --bezel: #c4b89e;
+  --bezel-hi: rgb(255 255 255 / 0.75);
+  --bezel-lo: rgb(26 23 16 / 0.18);
+  --image-scrim: rgb(232 226 208 / 0.38);
+  --hero-scrim: rgb(232 226 208 / 0.62);
+  --vignette: rgb(26 23 16 / 0.18);
+  --screen-tint: rgb(95 112 32 / 0.04);
 }
 
 :root {
@@ -89,6 +102,7 @@
   --ease-mechanical: cubic-bezier(0.16, 1, 0.3, 1);
   --z-nav: 40;
   --z-menu: 50;
+  --z-crt: 60;
 }
 
 @layer base {
@@ -116,6 +130,45 @@
     font-family: var(--font-geist), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* CRT glass: scanlines + vignette + phosphor noise (fixed, non-interactive) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-crt);
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at center, transparent 32%, var(--vignette) 100%),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 1px,
+        var(--raster-fine) 1px,
+        var(--raster-fine) 2px
+      ),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+    background-size: auto, auto, 140px 140px;
+    opacity: 1;
+    mix-blend-mode: soft-light;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-crt) + 1);
+    pointer-events: none;
+    background: var(--screen-tint);
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body::before {
+      opacity: 0.4;
+      mix-blend-mode: normal;
+    }
   }
 
   ::selection {
@@ -157,26 +210,327 @@
 
   .hairline-grid {
     background-image:
-      linear-gradient(to right, color-mix(in srgb, var(--line) 38%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in srgb, var(--line) 38%, transparent) 1px, transparent 1px);
-    background-size: 16px 16px;
+      linear-gradient(to right, color-mix(in srgb, var(--line) 45%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--line) 45%, transparent) 1px, transparent 1px);
+    background-size: 12px 12px;
   }
 
   .retro-raster {
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent 3px,
-      var(--raster) 3px,
-      var(--raster) 4px
+    background-image:
+      radial-gradient(ellipse at 50% 0%, var(--phosphor), transparent 50%),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 2px,
+        var(--raster) 2px,
+        var(--raster) 3px
+      );
+  }
+
+  /* Thick plastic CRT bezel around a recessed screen */
+  .crt-shell {
+    position: relative;
+    padding: 18px;
+    background:
+      linear-gradient(
+        160deg,
+        color-mix(in srgb, var(--bezel) 55%, var(--line)) 0%,
+        var(--bezel) 35%,
+        color-mix(in srgb, var(--bezel) 70%, var(--crush)) 100%
+      );
+    border: 3px solid color-mix(in srgb, var(--line) 80%, var(--ink));
+    box-shadow:
+      inset 0 4px 0 var(--bezel-hi),
+      inset 0 -5px 0 var(--bezel-lo),
+      inset 4px 0 0 color-mix(in srgb, var(--bezel-hi) 50%, transparent),
+      inset -4px 0 0 var(--bezel-lo),
+      0 0 0 1px color-mix(in srgb, var(--crush) 70%, transparent),
+      0 0 0 4px color-mix(in srgb, var(--line) 45%, transparent);
+  }
+
+  .crt-shell::before,
+  .crt-shell::after {
+    content: none;
+  }
+
+  .crt-screw {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border: 1px solid color-mix(in srgb, var(--line) 70%, var(--ink));
+    background: color-mix(in srgb, var(--bezel) 55%, var(--crush));
+    box-shadow: inset 0 1px 0 var(--bezel-hi);
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .crt-screw-tl {
+    top: 5px;
+    left: 5px;
+  }
+
+  .crt-screw-tr {
+    top: 5px;
+    right: 5px;
+  }
+
+  .crt-screw-bl {
+    bottom: 5px;
+    left: 5px;
+  }
+
+  .crt-screw-br {
+    right: 5px;
+    bottom: 5px;
+  }
+
+  .crt-bracket {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    z-index: 5;
+    border-color: var(--signal);
+    border-style: solid;
+    opacity: 0.85;
+  }
+
+  .crt-bracket-tl {
+    top: 14px;
+    left: 14px;
+    border-width: 2px 0 0 2px;
+  }
+
+  .crt-bracket-tr {
+    top: 14px;
+    right: 14px;
+    border-width: 2px 2px 0 0;
+  }
+
+  .crt-bracket-bl {
+    bottom: 36px;
+    left: 14px;
+    border-width: 0 0 2px 2px;
+  }
+
+  .crt-bracket-br {
+    right: 14px;
+    bottom: 36px;
+    border-width: 0 2px 2px 0;
+  }
+
+  .crt-shell > .crt-screen {
+    position: relative;
+    overflow: hidden;
+    border: 3px solid color-mix(in srgb, var(--crush) 70%, var(--line));
+    background: var(--panel);
+    box-shadow:
+      inset 0 0 60px color-mix(in srgb, var(--crush) 45%, transparent),
+      inset 0 0 12px color-mix(in srgb, var(--crush) 30%, transparent),
+      inset 0 2px 0 var(--bezel-hi);
+  }
+
+  .crt-shell > .crt-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background:
+      radial-gradient(ellipse at center, transparent 42%, color-mix(in srgb, var(--crush) 38%, transparent) 100%),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 1px,
+        var(--raster) 1px,
+        var(--raster) 2px
+      );
+    opacity: 1;
+  }
+
+  .crt-lip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 10px;
+    padding: 0 2px;
+  }
+
+  .crt-led {
+    width: 8px;
+    height: 8px;
+    margin-left: auto;
+    margin-right: 0.4rem;
+    background: var(--signal);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--crush) 40%, transparent);
+  }
+
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.5rem;
+    padding: 0 0.75rem;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel-raised) 80%, var(--crush));
+  }
+
+  .terminal-dots {
+    display: flex;
+    gap: 5px;
+  }
+
+  .terminal-dots > span {
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+  }
+
+  .terminal-dots > span:nth-child(1) {
+    background: var(--alert);
+    border-color: var(--alert);
+  }
+
+  .terminal-dots > span:nth-child(2) {
+    background: var(--state);
+    border-color: var(--state);
+  }
+
+  .terminal-dots > span:nth-child(3) {
+    background: var(--signal);
+    border-color: var(--signal);
+  }
+
+  .hud-frame {
+    position: relative;
+    border: 2px solid var(--line);
+    background: var(--panel);
+    box-shadow:
+      inset 0 1px 0 var(--bezel-hi),
+      inset 0 -2px 0 var(--bezel-lo),
+      0 0 0 1px color-mix(in srgb, var(--crush) 30%, transparent);
+  }
+
+  .hud-frame::before,
+  .hud-frame::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    z-index: 3;
+    border-color: var(--signal);
+    border-style: solid;
+    opacity: 0.8;
+  }
+
+  .hud-frame::before {
+    top: -2px;
+    left: -2px;
+    border-width: 3px 0 0 3px;
+  }
+
+  .hud-frame::after {
+    right: -2px;
+    bottom: -2px;
+    border-width: 0 3px 3px 0;
+  }
+
+  .hud-corners {
+    position: relative;
+  }
+
+  .hud-corners::before,
+  .hud-corners::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    z-index: 3;
+    border-color: var(--state);
+    border-style: solid;
+    opacity: 0.7;
+  }
+
+  .hud-corners::before {
+    top: -2px;
+    right: -2px;
+    border-width: 3px 3px 0 0;
+  }
+
+  .hud-corners::after {
+    bottom: -2px;
+    left: -2px;
+    border-width: 0 0 3px 3px;
+  }
+
+  .pixel-meter {
+    height: 8px;
+    background:
+      repeating-linear-gradient(
+        to right,
+        var(--line) 0,
+        var(--line) 3px,
+        transparent 3px,
+        transparent 5px
+      ),
+      var(--void);
+  }
+
+  .pixel-meter > span,
+  .pixel-meter > div {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+      to right,
+      var(--signal) 0,
+      var(--signal) 3px,
+      color-mix(in srgb, var(--signal) 45%, transparent) 3px,
+      color-mix(in srgb, var(--signal) 45%, transparent) 5px
     );
+    transform-origin: left center;
+  }
+
+  .caret-blink::after {
+    content: "";
+    display: inline-block;
+    width: 0.55ch;
+    height: 1em;
+    margin-left: 0.15em;
+    vertical-align: -0.12em;
+    background: var(--signal);
+    animation: caret-blink 1s steps(1) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .caret-blink::after {
+      animation: none;
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes caret-blink {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+    }
   }
 
   .data-label {
     font-family: var(--font-ibm-plex-mono), monospace;
     font-size: var(--type-data);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.14em;
     line-height: 1.4;
+    text-transform: uppercase;
   }
 
   .section-shell {

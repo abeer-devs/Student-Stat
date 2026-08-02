@@ -5,12 +5,12 @@ type Variant = "primary" | "secondary" | "ghost" | "gold";
 
 const variants: Record<Variant, string> = {
   primary:
-    "border-signal bg-signal text-crush hover:bg-ink hover:border-ink hover:text-void",
+    "border-signal bg-signal text-crush shadow-[inset_0_1px_0_rgb(255_255_255_/_0.18)] hover:bg-ink hover:border-ink hover:text-void hover:shadow-none",
   secondary:
-    "border-line bg-transparent text-ink hover:border-signal hover:text-signal",
+    "border-line bg-transparent text-ink shadow-[inset_0_1px_0_var(--bezel-hi)] hover:border-signal hover:text-signal",
   ghost:
     "border-transparent bg-transparent text-muted hover:text-ink hover:border-line",
-  gold: "border-state bg-state text-crush hover:bg-ink hover:border-ink hover:text-void",
+  gold: "border-state bg-state text-crush shadow-[inset_0_1px_0_rgb(255_255_255_/_0.18)] hover:bg-ink hover:border-ink hover:text-void hover:shadow-none",
 };
 
 type ButtonProps = {

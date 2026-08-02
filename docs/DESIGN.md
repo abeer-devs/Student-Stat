@@ -2,7 +2,7 @@
 
 ## Direction
 
-Student Stat combines precise product telemetry with a dark tactical learning world. Matte strategy-game environments make the curriculum feel navigable, while minimalist controls keep every state legible to teenagers and adults. The landing page proves the product by letting visitors play a tutor encounter and scroll a linked quest campaign.
+Student Stat combines precise product telemetry with a matte CRT study terminal. Scanlines, HUD bezels, and phosphor warmth make the curriculum feel like a 90s strategy map, while sharp minimalist controls keep every state legible to teenagers and adults. The landing page proves the product by letting visitors play a tutor encounter and scroll a linked quest campaign.
 
 ## Design dials
 

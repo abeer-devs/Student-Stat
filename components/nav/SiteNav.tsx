@@ -33,6 +33,7 @@ export function SiteNav() {
     <header
       className={[
         "sticky top-0 z-[var(--z-nav)] bg-void/96 transition-[border-color] duration-150",
+        "shadow-[inset_0_-1px_0_var(--bezel-lo)]",
         pastHero || open ? "border-b border-line" : "border-b border-transparent",
       ].join(" ")}
     >
@@ -46,8 +47,14 @@ export function SiteNav() {
             className="h-[30px] w-[30px] object-contain"
             priority
           />
-          <span className="font-display text-sm font-semibold tracking-[-0.02em] text-ink">
+          <span className="font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-ink">
             Student Stat
+          </span>
+          <span
+            className="hidden border border-line px-1.5 py-0.5 data-label text-signal sm:inline"
+            aria-hidden
+          >
+            SYS // READY
           </span>
         </Link>
 

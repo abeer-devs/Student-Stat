@@ -13,6 +13,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { swapTransition } from "@/lib/motion";
+import { CrtPanel } from "@/components/ui/CrtPanel";
 
 const roles = [
   {
@@ -94,7 +95,7 @@ export function Roles() {
         </h2>
 
         <div
-          className="mt-10 grid max-w-xl grid-cols-3 border border-line"
+          className="mt-10 grid max-w-xl grid-cols-3 border-2 border-line"
           role="tablist"
           aria-label="Audience"
           onKeyDown={onKeyDown}
@@ -134,70 +135,72 @@ export function Roles() {
           })}
         </div>
 
-        <div
-          id={`${baseId}-panel-${current.id}`}
-          role="tabpanel"
-          aria-labelledby={`${baseId}-tab-${current.id}`}
-          className="mt-6 overflow-hidden border border-line bg-void"
-        >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current.id}
-              initial={reduce ? false : { opacity: 0, x: 12 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={reduce ? undefined : { opacity: 0, x: -12 }}
-              transition={swapTransition}
+        <div className="mt-6">
+          <CrtPanel
+            title={`VIEW.${current.label.toUpperCase()}`}
+            meta="ILLUSTRATIVE"
+          >
+            <div
+              id={`${baseId}-panel-${current.id}`}
+              role="tabpanel"
+              aria-labelledby={`${baseId}-tab-${current.id}`}
             >
-              <div className="flex items-center justify-between border-b border-line px-6 py-3 data-label text-muted md:px-10">
-                <span>ILLUSTRATIVE VIEW</span>
-                <span>{current.label.toUpperCase()}</span>
-              </div>
-              <div className="grid md:grid-cols-[7fr_5fr]">
-                <div className="p-6 md:p-10">
-                  <h3 className="max-w-[22ch] font-display text-[var(--type-h3)] font-medium leading-[1.15] tracking-[-0.025em] text-ink">
-                    {current.headline}
-                  </h3>
-                  <p className="mt-4 max-w-[52ch] text-sm leading-[1.65] text-muted">
-                    {current.body}
-                  </p>
-                  <ul className="mt-8 grid gap-0 border-t border-line sm:grid-cols-3">
-                    {current.points.map((point) => (
-                      <li
-                        key={point}
-                        className="border-b border-line py-3 text-sm text-ink sm:border-b-0 sm:border-r sm:px-4 sm:first:pl-0 sm:last:border-r-0"
-                      >
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <dl className="grid border-t border-line md:border-l md:border-t-0">
-                  {current.metrics.map(([label, value], index) => (
-                    <div
-                      key={label}
-                      className={[
-                        "flex items-center justify-between gap-4 px-6 py-5 md:px-8",
-                        index < current.metrics.length - 1
-                          ? "border-b border-line"
-                          : "",
-                      ].join(" ")}
-                    >
-                      <dt className="data-label text-muted">{label}</dt>
-                      <dd
-                        className={[
-                          "text-right font-mono text-xs",
-                          index === 1 ? "text-state" : "text-ink",
-                        ].join(" ")}
-                      >
-                        {value}
-                      </dd>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.id}
+                  initial={reduce ? false : { opacity: 0, x: 12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={reduce ? undefined : { opacity: 0, x: -12 }}
+                  transition={swapTransition}
+                >
+                  <div className="grid md:grid-cols-[7fr_5fr]">
+                    <div className="p-6 md:p-10">
+                      <h3 className="max-w-[22ch] font-display text-[var(--type-h3)] font-medium leading-[1.15] tracking-[-0.025em] text-ink">
+                        {current.headline}
+                      </h3>
+                      <p className="mt-4 max-w-[52ch] text-sm leading-[1.65] text-muted">
+                        {current.body}
+                      </p>
+                      <ul className="mt-8 grid gap-0 border-t border-line sm:grid-cols-3">
+                        {current.points.map((point) => (
+                          <li
+                            key={point}
+                            className="border-b border-line py-3 text-sm text-ink sm:border-b-0 sm:border-r sm:px-4 sm:first:pl-0 sm:last:border-r-0"
+                          >
+                            {point}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                  ))}
-                </dl>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+
+                    <dl className="grid border-t border-line md:border-l md:border-t-0">
+                      {current.metrics.map(([label, value], index) => (
+                        <div
+                          key={label}
+                          className={[
+                            "flex items-center justify-between gap-4 px-6 py-5 md:px-8",
+                            index < current.metrics.length - 1
+                              ? "border-b border-line"
+                              : "",
+                          ].join(" ")}
+                        >
+                          <dt className="data-label text-muted">{label}</dt>
+                          <dd
+                            className={[
+                              "text-right font-mono text-xs",
+                              index === 1 ? "text-state" : "text-ink",
+                            ].join(" ")}
+                          >
+                            {value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </CrtPanel>
         </div>
       </div>
     </section>

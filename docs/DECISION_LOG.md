@@ -40,6 +40,7 @@ Phase 2 replaces the visual system from D002, D003, D004, and D007. Product trut
 | D025 | The chapter column is kept taller than the sticky panel | Sticky positioning is bounded by its grid area, so equal column heights left the map with no travel |
 | D026 | Theme is token-driven with a nav toggle; accent fills use `--crush` for text | Light mode keeps the same materials without breaking citron/amber contrast |
 | D027 | Combo, daily mission, heat week, and chapter loot join the playable surface | Gamification stays product-state, not neon decoration |
+| D028 | Retro is amplified via CRT overlay, HUD corner bezels, and phosphor raster, not a new palette | Same materials and layout; the page reads like a matte CRT study terminal |
 
 ## Deferred
 

@@ -5,6 +5,7 @@ import { ArrowRight, Lightbulb } from "@phosphor-icons/react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useReducer } from "react";
 import { Button } from "@/components/ui/Button";
+import { CrtPanel } from "@/components/ui/CrtPanel";
 import { QuestMap } from "@/components/landing/QuestMap";
 import { duration, easeMechanical, swapTransition } from "@/lib/motion";
 import {
@@ -73,23 +74,13 @@ export function Hero() {
             delay: reduce ? 0 : 0.06,
             ease: easeMechanical,
           }}
-          className="relative overflow-hidden border border-line bg-panel/96"
           aria-live="polite"
         >
-          <div className="flex h-11 items-center justify-between border-b border-line px-4">
-            <div className="flex items-center gap-2 data-label text-muted">
-              <span
-                className={[
-                  "h-2 w-2 bg-signal",
-                  reduce || quest.phase === "correct" ? "" : "animate-pulse",
-                ].join(" ")}
-                aria-hidden
-              />
-              TUTOR LIVE
-            </div>
-            <span className="data-label text-muted">ILLUSTRATIVE SESSION</span>
-          </div>
-
+          <CrtPanel
+            title="TUTOR.SYS"
+            meta="ILLUSTRATIVE // LIVE"
+            live={quest.phase !== "correct"}
+          >
           <div className="grid grid-cols-2 border-b border-line sm:grid-cols-4">
             {[
               ["CONFIDENCE", `${quest.confidence}%`],
@@ -122,16 +113,19 @@ export function Hero() {
           </div>
 
           <div className="border-b border-line p-4 md:p-5">
-            <p className="data-label text-state">ACTIVE CONCEPT / FRACTIONS OF A SET</p>
-            <p className="mt-3 text-sm leading-[1.6] text-ink">
+            <p className="data-label text-state">
+              ACTIVE CONCEPT / FRACTIONS OF A SET
+            </p>
+            <p className="mt-3 font-mono text-sm leading-[1.6] text-ink caret-blink">
               Before we solve it, what does the whole set represent?
             </p>
 
             <div className="mt-4 grid gap-2">
-              {answerChoices.map((choice) => {
+              {answerChoices.map((choice, choiceIndex) => {
                 const selected = quest.selectedAnswer === choice.id;
                 const showResult = quest.phase === "correct" || quest.phase === "wrong";
                 const isCorrect = choice.correct;
+                const key = String.fromCharCode(65 + choiceIndex);
 
                 return (
                   <button
@@ -147,7 +141,7 @@ export function Hero() {
                       dispatch({ type: "answer", choice: choice.id })
                     }
                     className={[
-                      "border px-3 py-3 text-left text-sm transition-colors duration-150",
+                      "flex items-start gap-3 border px-3 py-3 text-left text-sm transition-colors duration-150",
                       selected && isCorrect
                         ? "border-signal bg-signal/10 text-ink"
                         : selected && !isCorrect
@@ -158,12 +152,17 @@ export function Hero() {
                         : "",
                     ].join(" ")}
                   >
-                    <span>{choice.label}</span>
-                    {showResult && selected ? (
-                      <span className="ml-2 data-label text-muted" aria-hidden>
-                        {isCorrect ? "CORRECT" : "TRY AGAIN"}
-                      </span>
-                    ) : null}
+                    <kbd className="mt-0.5 inline-flex h-5 min-w-5 items-center justify-center border border-line bg-panel-raised px-1 font-mono text-[10px] text-muted">
+                      {key}
+                    </kbd>
+                    <span className="flex-1">
+                      <span>{choice.label}</span>
+                      {showResult && selected ? (
+                        <span className="ml-2 data-label text-muted" aria-hidden>
+                          {isCorrect ? "CORRECT" : "TRY AGAIN"}
+                        </span>
+                      ) : null}
+                    </span>
                   </button>
                 );
               })}
@@ -289,9 +288,8 @@ export function Hero() {
                   {quest.xp.toLocaleString()} / {QUEST_TARGET_XP.toLocaleString()} XP
                 </span>
               </div>
-              <div className="mt-2 h-1 bg-line">
+              <div className="pixel-meter mt-2">
                 <motion.div
-                  className="h-full origin-left bg-state"
                   initial={false}
                   animate={{ scaleX: progress }}
                   transition={{ duration: duration.focal, ease: easeMechanical }}
@@ -302,6 +300,7 @@ export function Hero() {
               {quest.phase === "correct" ? "+XP EARNED" : "PLAYABLE"}
             </span>
           </div>
+          </CrtPanel>
         </motion.div>
       </div>
     </section>
